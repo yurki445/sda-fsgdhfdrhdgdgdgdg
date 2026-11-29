@@ -1,0 +1,7 @@
+local uis = game:GetService("UserInputService")
+uis.InputBegan:Connect(function(input)
+  if input.KeyCode == Enum.KeyCode.L  then
+    local tp = game:GetService("TeleportService")
+    tp:TeleportToPlaceInstance(game.PlaceId, game.JobId)
+  end
+end)
