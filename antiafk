@@ -1,0 +1,22 @@
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "[]",
+    Text = "",
+    Duration = 10
+})
+local VirtualUser = game:GetService('VirtualUser')
+
+game:GetService('Players').LocalPlayer.Idled:Connect(function()
+    VirtualUser:CaptureController()
+    VirtualUser:ClickButton2(Vector2.new())
+end)
+
+task.spawn(function()
+    while true do
+        task.wait(math.random(300, 600))
+        VirtualUser:CaptureController()
+        
+        VirtualUser:ClickButton2(Vector2.new())
+        
+    end
+end)
+print("antiafk")
